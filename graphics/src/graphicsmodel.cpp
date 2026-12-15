@@ -4,6 +4,7 @@
 #include "graphicsmodel.h"
 #include "amdgpu.h"
 #include "fancurve.h"
+#include "intel.h"
 
 #include <KLocalizedString>
 
@@ -157,6 +158,20 @@ void GraphicsModel::refresh()
         return;
     if (c->vendor == Vendor::Nvidia) {
         readNvidia();
+        return;
+    }
+    if (c->vendor == Vendor::Intel) {
+        const IntelReading r = readIntelReading(*c);
+
+        m_now = {
+            {QStringLiteral("requestedMhz"), r.requestedMhz},
+            {QStringLiteral("actualMhz"), r.actualMhz},
+            {QStringLiteral("minMhz"), r.minMhz},
+            {QStringLiteral("maxMhz"), r.maxMhz},
+            {QStringLiteral("rc6ResidencyMs"), r.rc6ResidencyMs}
+        };
+
+        Q_EMIT readingChanged();
         return;
     }
     const Reading r = readReading(*c);

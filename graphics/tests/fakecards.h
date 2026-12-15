@@ -13,7 +13,6 @@
 
 namespace Fake
 {
-
 inline void put(const QString &path, const QByteArray &text)
 {
     QDir().mkpath(path.left(path.lastIndexOf(QLatin1Char('/'))));
@@ -55,7 +54,19 @@ inline Tree card(const QString &sys, int n, const char *vendor, const char *devi
     put(sys + QStringLiteral("/class/drm/card%1-DP-1/status").arg(n), "disconnected\n");
     return {dev, dev + QStringLiteral("/hwmon/hwmon%1").arg(n + 2)};
 }
+inline void intel(const QString &sys, int n = 0)
+{
+    const Tree t = card(sys, n, "8086", "9a49", "i915", "0000:00:02.0");
 
+    const QString drmCard = QDir(t.dev).absolutePath();
+    const QString gt = drmCard.left(drmCard.lastIndexOf('/')) + "/gt/gt0";
+
+    put(gt + "/rps_cur_freq_mhz", "500\n");
+    put(gt + "/rps_act_freq_mhz", "300\n");
+    put(gt + "/rps_min_freq_mhz", "300\n");
+    put(gt + "/rps_max_freq_mhz", "900\n");
+    put(gt + "/rc6_residency_ms", "2958653\n");
+}
 inline const char *polarisProfiles()
 {
     return "NUM        MODE_NAME     SCLK_UP_HYST   SCLK_DOWN_HYST SCLK_ACTIVE_LEVEL     MCLK_UP_HYST   MCLK_DOWN_HYST MCLK_ACTIVE_LEVEL\n"
@@ -219,9 +230,5 @@ inline void nvidia(const QString &sys, int n = 1)
     card(sys, n, "10de", "2206", "nvidia", "0000:01:00.0");
 }
 
-inline void intel(const QString &sys, int n = 0)
-{
-    card(sys, n, "8086", "9a49", "i915", "0000:00:02.0");
-}
 
 } // namespace Fake

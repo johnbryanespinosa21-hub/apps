@@ -8,6 +8,7 @@ remove_definitions(-DQT_NO_CAST_FROM_ASCII -DQT_NO_CAST_TO_ASCII -DQT_NO_CAST_FR
 
 raye_add_qtest(cards SOURCES test_cards.cpp fakecards.h LIBRARIES raye-graphics-logic)
 raye_add_qtest(amdgpu SOURCES test_amdgpu.cpp fakecards.h LIBRARIES raye-graphics-logic)
+raye_add_qtest(intel SOURCES test_intel.cpp fakecards.h LIBRARIES raye-graphics-logic)
 raye_add_qtest(tuning SOURCES test_tuning.cpp fakecards.h LIBRARIES raye-graphics-logic)
 raye_add_qtest(fancurve SOURCES test_fancurve.cpp LIBRARIES raye-graphics-logic)
 raye_add_qtest(nvidiasmi SOURCES test_nvidiasmi.cpp LIBRARIES raye-graphics-logic)

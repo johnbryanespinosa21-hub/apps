@@ -4,6 +4,7 @@
 add_library(raye-graphics-logic STATIC
     cards.cpp cards.h
     amdgpu.cpp amdgpu.h
+    intel.cpp intel.h
     tuning.cpp tuning.h
     fancurve.cpp fancurve.h
     nvidiasmi.cpp nvidiasmi.h)

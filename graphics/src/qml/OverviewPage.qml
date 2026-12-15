@@ -20,7 +20,8 @@ QQC2.ScrollView {
     readonly property var card: model.card
     readonly property bool nvidia: card.vendor === "nvidia"
     readonly property bool amd: card.vendor === "amd"
-    readonly property bool hasReadings: amd || (nvidia && model.nvidiaReadings)
+    readonly property bool intel: card.vendor === "intel"
+    readonly property bool hasReadings: amd || intel || (nvidia && model.nvidiaReadings)
 
     contentWidth: availableWidth
     QQC2.ScrollBar.horizontal.policy: QQC2.ScrollBar.AlwaysOff
@@ -89,7 +90,7 @@ QQC2.ScrollView {
                  : page.card.vendor === "intel" ? i18nc("@info", "This PC has Intel graphics.")
                  : i18nc("@info", "This graphics card isn't one this panel knows.")
             message: page.card.vendor === undefined ? ""
-                   : i18nc("@info", "This panel shows and changes the settings of AMD Radeon cards, and shows NVIDIA cards. Your card sets itself up: there is nothing to change here. Display settings are in Settings > Display.")
+                   : i18nc("@info", "This panel shows AMD Radeon and NVIDIA cards, and provides Intel GPU readings. Your card sets itself up: there is nothing to change here. Display settings are in Settings > Display.")
         }
         InfoBar {
             Layout.fillWidth: true
@@ -106,6 +107,18 @@ QQC2.ScrollView {
             columnSpacing: Tokens.s3
             rowSpacing: Tokens.s3
             uniformCellWidths: true
+
+            Tile {
+                Layout.fillWidth: true
+                visible: page.intel && page.seen(page.now.actualMhz)
+                title: i18nc("@label", "GPU frequency")
+                value: Fmt.mhz(page.now.actualMhz ?? 0)
+                detail: page.seen(page.now.requestedMhz)
+                    ? i18nc("@info", "Requested %1", Fmt.mhz(page.now.requestedMhz))
+                    : ""
+                values: []
+                color: Tokens.statusInfo
+            }
 
             Tile {
                 Layout.fillWidth: true
